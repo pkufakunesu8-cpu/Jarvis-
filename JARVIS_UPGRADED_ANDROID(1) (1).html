@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<title>JARVIS — Upgraded Personal AI</title>
+<meta name="application-name" content="JARVIS">
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#0d1b2d;--panel2:#10243a;--line:#203b56;--cyan:#53d9f5;--blue:#478bff;--muted:#9bb0c5;--text:#eff8ff;--green:#59d69b;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#16395a 0%,var(--bg) 55%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:18px 16px 12px;text-align:center;border-bottom:1px solid #1a3149;background:#07111fee;position:sticky;top:0;z-index:3;backdrop-filter:blur(12px)}
+.holo{width:174px;height:174px;margin:0 auto 2px;position:relative;border-radius:50%;display:grid;place-items:center;isolation:isolate;filter:drop-shadow(0 0 18px #32cfff88);perspective:700px}
+.holo:before{content:"";position:absolute;inset:7px;border:1px solid #53d9f5aa;border-radius:50%;box-shadow:0 0 18px #53d9f566,inset 0 0 18px #53d9f533;animation:spin 16s linear infinite}
+.holo:after{content:"";position:absolute;inset:25px;border:1px dashed #478bffcc;border-radius:50%;box-shadow:0 0 22px #478bff66;animation:spin 10s linear infinite reverse}
+.core{width:51px;height:51px;z-index:2;border-radius:50%;background:radial-gradient(circle,#fff 0%,#c8fbff 9%,#53d9f5 22%,#167da5 52%,#07111f 77%);box-shadow:0 0 20px #53d9f5,0 0 45px #167da5aa,0 0 75px #167da566;animation:pulse 2.4s ease-in-out infinite}
+.holo span{position:absolute;inset:0;border-radius:50%;border-top:2px solid #9df4ff;border-bottom:2px solid transparent;animation:spin 5s linear infinite}
+.holo .ring{position:absolute;inset:37px;border:1px solid #8cefff99;border-radius:50%;transform:rotateX(68deg) rotateZ(-24deg);box-shadow:0 0 14px #53d9f566;animation:orbit 7s linear infinite}
+.holo .ring.r2{inset:48px;border-color:#478bffcc;transform:rotateX(72deg) rotateZ(35deg);animation:orbitBack 9s linear infinite}
+.holo .ring.r3{inset:18px;border-style:dotted;border-color:#a7f8ff88;transform:rotateY(66deg) rotateZ(12deg);animation:spin 18s linear infinite}
+.holo .grid-glow{position:absolute;inset:48px;border-radius:50%;background:repeating-linear-gradient(0deg,transparent 0 7px,#53d9f51c 8px),repeating-linear-gradient(90deg,transparent 0 7px,#53d9f51c 8px);mask-image:radial-gradient(circle,#000 18%,transparent 72%);opacity:.8}
+.holo .scan{position:absolute;left:12%;right:12%;top:50%;height:1px;background:linear-gradient(90deg,transparent,#b8fbff,transparent);box-shadow:0 0 10px #53d9f5;animation:scan 3.2s ease-in-out infinite;z-index:3}
+.holo .node{position:absolute;width:7px;height:7px;border-radius:50%;background:#c9fbff;box-shadow:0 0 12px 3px #53d9f5;z-index:4}
+.holo .node.n1{top:18%;left:25%}.holo .node.n2{right:13%;top:48%;width:5px;height:5px}.holo .node.n3{bottom:17%;left:36%;width:4px;height:4px}
+.holo-base{width:150px;height:18px;margin:-8px auto 8px;border:1px solid #53d9f588;border-radius:50%;background:radial-gradient(ellipse,#53d9f533,transparent 68%);box-shadow:0 7px 20px #167da566;transform:rotateX(62deg);position:relative}
+.holo-base:after{content:"";position:absolute;inset:4px 22px;border:1px solid #8cefff77;border-radius:50%;animation:basePulse 2.8s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes orbit{to{transform:rotateX(68deg) rotateZ(336deg)}}@keyframes orbitBack{to{transform:rotateX(72deg) rotateZ(-325deg)}}@keyframes pulse{50%{transform:scale(1.13);filter:brightness(1.35)}}@keyframes scan{0%,100%{transform:translateY(-43px);opacity:.2}50%{transform:translateY(43px);opacity:1}}@keyframes basePulse{50%{transform:scaleX(1.15);opacity:.45}}
+@media(prefers-reduced-motion:reduce){.holo:before,.holo:after,.holo span,.holo .ring,.holo .scan,.core,.holo-base:after{animation:none!important}}
+.logo{font-size:27px;letter-spacing:7px;font-weight:800;color:var(--cyan);text-shadow:0 0 22px #53d9f577}.sub{font-size:11px;letter-spacing:2px;color:var(--muted);margin-top:3px}
+main{max-width:850px;margin:auto;padding:16px 13px 110px}
+.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;margin:5px 3px 14px}.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.card{background:linear-gradient(145deg,#10243aee,#0b1929ee);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:13px;box-shadow:0 8px 28px #0003}
+h2{font-size:14px;letter-spacing:1px;color:var(--cyan);margin:0 0 12px;text-transform:uppercase}
+label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}
+input,textarea,select{width:100%;background:#071321;color:var(--text);border:1px solid #29435c;border-radius:11px;padding:12px;font:inherit;outline:none}
+input:focus,textarea:focus{border-color:var(--cyan)}textarea{resize:vertical;min-height:72px}
+button,.linkbtn{border:1px solid #31516e;background:#142b43;color:var(--text);padding:11px 13px;border-radius:11px;font-weight:650;font-size:13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button.primary{background:linear-gradient(100deg,#167da5,#315fc4);border:0;color:white}button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+.small{font-size:11px;color:var(--muted);line-height:1.5}.warning{color:#ffd28a}.good{color:var(--green)}.bad{color:var(--red)}
+#messages{display:flex;flex-direction:column;gap:10px;max-height:48vh;overflow:auto;padding:3px}
+.msg{max-width:92%;padding:11px 13px;border-radius:14px;white-space:pre-wrap;line-height:1.45;overflow-wrap:anywhere}
+.user{align-self:flex-end;background:#164a6b;border:1px solid #28749a}.assistant{align-self:flex-start;background:#13283e;border:1px solid #27435d}
+.msg .who{font-size:10px;color:#9edff1;letter-spacing:1px;margin-bottom:4px}
+#chatInput{min-height:55px}.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tools button{width:100%;min-height:48px}.hide{display:none!important}
+footer{position:fixed;bottom:0;left:0;right:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#07111ff2;border-top:1px solid #203b56;backdrop-filter:blur(12px);z-index:4}
+.footinner{max-width:850px;margin:auto;display:flex;gap:8px}.footinner button{white-space:nowrap}
+hr{border:0;border-top:1px solid #203b56;margin:14px 0}
+@media(min-width:700px){.tools{grid-template-columns:repeat(4,minmax(0,1fr))}main{padding-top:22px}}
+</style>
+</head>
+<body>
+<header><div class="holo" role="img" aria-label="Animated 3D-style holographic JARVIS reactor with rotating rings, orbiting lights and scanning beam"><span></span><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="grid-glow"></div><div class="core"></div><div class="scan"></div><i class="node n1"></i><i class="node n2"></i><i class="node n3"></i></div><div class="holo-base" aria-hidden="true"></div><div class="logo">J.A.R.V.I.S.</div><div class="sub">UPGRADED PERSONAL AI · ANDROID EDITION</div></header>
+<main>
+ <div class="status"><span class="dot"></span><span id="status">Ready. Set up your AI key to start.</span></div>
+ <section class="card">
+  <h2>AI connection</h2>
+  <label for="apiKey">Google Gemini API key</label>
+  <input id="apiKey" type="password" autocomplete="off" placeholder="Paste your Gemini API key">
+  <div class="row" style="margin-top:9px"><button class="primary" id="saveKey">Use key for this session</button><button id="testKey">Test connection</button></div>
+  <p class="small">Primary model: <strong id="modelLabel">Gemini 3.8 Flash</strong> · Backup: Gemini 3.5 Flash-Lite</p>
+  <p class="small warning">Your key is kept only in this browser tab's session storage. Do not share it or put it in a public website. For stronger security, use a private backend proxy.</p>
+ </section>
+ <section class="card">
+  <h2>Conversation</h2>
+  <div id="messages" aria-live="polite">
+   <div class="msg assistant"><div class="who">JARVIS</div>Hello. I am online. Add your Gemini API key to enable AI replies, or use the built-in phone shortcuts below.</div>
+  </div>
+  <div class="row" style="margin-top:12px"><button id="clearChat">Clear chat</button><button id="forgetMemory">Clear saved memory</button><button id="speakToggle">🔊 Voice: ON</button></div>
+  <label for="voiceChoice">JARVIS speaking voice</label>
+  <select id="voiceChoice"><option value="auto">Best available masculine voice (automatic)</option></select>
+  <p class="small" id="voiceHelp">Natural delivery: slightly slower, lower pitch. Available voices depend on the voices installed on your Android device.</p>
+  <p class="small">Conversation history is saved on this device in Chrome. Browser storage is quota-limited; 7 GB cannot be guaranteed or reserved by a standalone HTML file.</p>
+ </section>
+ <section class="card">
+  <h2>Phone & account tools</h2>
+  <p class="small">These are permission-based shortcuts. Gmail and Calendar open their websites; they do not grant JARVIS private account access by themselves. Calls and messages require your confirmation in the phone app.</p>
+  <div class="tools">
+   <button id="callBtn">📞 Make a call</button>
+   <button id="smsBtn">✉️ Send an SMS</button>
+   <button id="waBtn">🟢 Open WhatsApp</button>
+   <button id="contactsBtn">👤 Pick a contact</button>
+   <a class="linkbtn" href="https://mail.google.com/" target="_blank" rel="noopener">📧 Gmail</a>
+   <a class="linkbtn" href="https://calendar.google.com/" target="_blank" rel="noopener">📅 Calendar</a>
+   <button id="voiceBtn">🎙️ Enable “Jarvis, wake up”</button>
+   <button id="micTestBtn">🎚️ Test microphone</button>
+   <button id="exportBtn">⬇️ Export memory</button>
+  </div>
+  <p class="small">Say “Jarvis, wake up” to activate, then speak your command. Tap the button once to grant microphone access and enable wake-word listening. It works only while this page stays open and visible; Chrome cannot guarantee background or locked-screen listening.</p>
+  <p class="small">Calls and SMS open your phone's apps for you to confirm. WhatsApp opens WhatsApp. Contact picking depends on Android/Chrome support and permission.</p>
+ </section>
+ <section class="card">
+  <h2>AI video prompt maker</h2>
+  <label for="videoIdea">Describe the video you want</label>
+  <textarea id="videoIdea" placeholder="Example: A cinematic 30-second advert for my clothing shop..."></textarea>
+  <div class="row" style="margin-top:8px"><button class="primary" id="makePrompt">Create video prompt</button><button id="copyPrompt">Copy prompt</button></div>
+  <textarea id="videoPrompt" placeholder="Your detailed video prompt will appear here..." style="margin-top:9px"></textarea>
+  <div class="row"><a class="linkbtn" href="https://www.canva.com/ai-video-generator/" target="_blank" rel="noopener">Open Canva video tools</a><a class="linkbtn" href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener">Open Google Flow</a></div>
+  <p class="small">This creates a video prompt and opens external video tools; video rendering happens in those services, not inside this HTML app.</p>
+ </section>
+ <section class="card">
+  <h2>Settings & privacy</h2>
+  <label for="assistantName">Assistant name</label><input id="assistantName" value="JARVIS">
+  <label for="memoryLimit">Saved conversation memory</label>
+  <select id="memoryLimit"><option value="30">Last 30 messages</option><option value="60" selected>Last 60 messages</option><option value="100">Last 100 messages</option></select>
+  <p class="small">Memory stays in this browser on this device. Available space is controlled by Android and Chrome; this app cannot promise 7 GB. Clearing Chrome site data, using Incognito, or switching browsers may remove or hide it. Never save passwords, banking details, or highly sensitive information here.</p>
+ </section>
+</main>
+<footer><div class="footinner"><textarea id="chatInput" rows="1" placeholder="Message JARVIS..."></textarea><button id="sendBtn" class="primary">Send ➤</button></div></footer>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const STORE='jarvis_memory_v1', KEY='jarvis_gemini_key_session';
+let history=[], listening=false, voiceOn=true, recognition=null, busy=false, availableVoices=[], micStream=null;
+let wakeEnabled=false, wakeMode='wake', wakeRestartTimer=null, wakeHandling=false, wakeFailures=0;
+const messages=$('messages');
+function setStatus(s,kind=''){ $('status').textContent=s; $('status').className='status '+kind; }
+function load(){try{const v=JSON.parse(localStorage.getItem(STORE)||'[]');history=Array.isArray(v)?v:[]}catch{history=[]}render();}
+function save(){const max=Number($('memoryLimit').value)||60;history=history.slice(-max);try{localStorage.setItem(STORE,JSON.stringify(history));}catch(e){setStatus('Storage is full. Export memory or clear old chats.','bad')}}
+function render(){messages.innerHTML='';if(!history.length){addBubble('assistant','Memory is clear. How can I help?');return}for(const m of history)addBubble(m.role==='user'?'user':'assistant',m.text);}
+function addBubble(role,text){const d=document.createElement('div');d.className='msg '+role;const w=document.createElement('div');w.className='who';w.textContent=role==='user'?'YOU':($('assistantName').value||'JARVIS').toUpperCase();const b=document.createElement('div');b.textContent=text;d.append(w,b);messages.append(d);messages.scrollTop=messages.scrollHeight;}
+function push(role,text){history.push({role,text,at:Date.now()});save();addBubble(role==='user'?'user':'assistant',text);}
+const VOICE_PREF='jarvis_voice_preference_v1';
+function masculineScore(v){
+ const n=(v.name||'').toLowerCase(), lang=(v.lang||'').toLowerCase();let score=0;
+ if(/\b(male|man|masculine|david|mark|guy|daniel|george|james|thomas|aaron|alex|fred|oliver|ryan|arthur|liam|matthew|lee)\b/.test(n))score+=10;
+ if(/\b(female|woman|zira|samantha|victoria|karen|susan|moira|tessa)\b/.test(n))score-=10;
+ if(lang.startsWith('en-gb'))score+=3;else if(lang.startsWith('en-us'))score+=2;else if(lang.startsWith('en'))score+=1;
+ if(v.localService)score+=0.2;
+ return score;
+}
+function refreshVoices(){
+ if(!('speechSynthesis'in window))return;
+ availableVoices=window.speechSynthesis.getVoices()||[];
+ const select=$('voiceChoice');if(!select)return;
+ const chosen=select.value||localStorage.getItem(VOICE_PREF)||'auto';
+ select.innerHTML='';
+ const auto=document.createElement('option');auto.value='auto';auto.textContent='Best available masculine voice (automatic)';select.append(auto);
+ const english=availableVoices.filter(v=>(v.lang||'').toLowerCase().startsWith('en'));
+ const list=(english.length?english:availableVoices).slice().sort((a,b)=>masculineScore(b)-masculineScore(a));
+ for(const v of list){const o=document.createElement('option');o.value=v.voiceURI||v.name;o.textContent=v.name+' ('+v.lang+')';select.append(o);}
+ const valid=[...select.options].some(o=>o.value===chosen);select.value=valid?chosen:'auto';
+ if(!valid&&chosen!=='auto')localStorage.setItem(VOICE_PREF,'auto');
+ $('voiceHelp').textContent=availableVoices.length?'Choose a voice installed on this device. Automatic mode prefers a masculine-sounding English voice; availability varies by Android device.':'Chrome is still loading installed voices. If the list stays empty, check Android text-to-speech voice settings.';
+}
+function selectedVoice(){
+ const pref=$('voiceChoice')?.value||localStorage.getItem(VOICE_PREF)||'auto';
+ if(pref!=='auto')return availableVoices.find(v=>(v.voiceURI||v.name)===pref)||null;
+ const english=availableVoices.filter(v=>(v.lang||'').toLowerCase().startsWith('en'));
+ const pool=english.length?english:availableVoices;
+ return pool.slice().sort((a,b)=>masculineScore(b)-masculineScore(a))[0]||null;
+}
+function speak(text,onDone=()=>{}){
+ if(!voiceOn||!('speechSynthesis'in window)){onDone();return;}
+ window.speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text.slice(0,1800));
+ const voice=selectedVoice();if(voice){u.voice=voice;u.lang=voice.lang||'en-US';}else{u.lang='en-US';}
+ u.rate=0.94;u.pitch=0.82;u.volume=1;
+ let completed=false;const finish=()=>{if(!completed){completed=true;onDone();}};
+ u.onend=finish;u.onerror=finish;window.speechSynthesis.speak(u);
+}
+function getKey(){return sessionStorage.getItem(KEY)||''}
+function setBusy(v){busy=v;$('sendBtn').disabled=v;$('sendBtn').textContent=v?'…':'Send ➤';}
+const GEMINI_MODELS=[
+ {id:'gemini-3.8-flash',label:'Gemini 3.8 Flash'},
+ {id:'gemini-3.5-flash-lite',label:'Gemini 3.5 Flash-Lite'}
+];
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+function apiError(data,status){
+ const detail=data?.error?.message||('Gemini API error '+status);
+ const e=new Error(detail);e.status=status;e.apiStatus=data?.error?.status||'';return e;
+}
+function friendlyApiError(e){
+ if(e.name==='AbortError')return 'The request timed out. Check your internet connection and try again.';
+ if(e instanceof TypeError)return 'Chrome could not reach Google. Check your internet connection and try again.';
+ if(e.status===400)return 'Google rejected the request (400): '+e.message+' Check the API key and request.';
+ if(e.status===401)return 'Google could not authenticate this API key (401). Check that the key was copied correctly.';
+ if(e.status===403)return 'Google denied access (403): '+e.message+' Check that the Gemini API is enabled and the key restrictions allow this API.';
+ if(e.status===404)return 'Google could not find an available model (404). Check model access for this API key.';
+ if(e.status===429)return 'Gemini is still busy or the API quota/rate limit has been reached (429). Wait a little and check Google AI Studio usage limits.';
+ if([500,502,503,504].includes(e.status))return 'Google Gemini is temporarily overloaded ('+e.status+'). Please wait and try again.';
+ return e.message||'Unexpected Gemini connection error.';
+}
+async function requestGemini(contents,maxOutputTokens=900,onProgress=()=>{}){
+ const key=getKey();
+ if(!key)throw new Error('No API key is saved. Paste your Gemini API key first.');
+ let lastError=null;
+ for(let modelIndex=0;modelIndex<GEMINI_MODELS.length;modelIndex++){
+  const model=GEMINI_MODELS[modelIndex];
+  const attempts=2;
+  for(let attempt=0;attempt<attempts;attempt++){
+   const controller=new AbortController();
+   const timer=setTimeout(()=>controller.abort(),18000);
+   try{
+    onProgress(modelIndex===0?(attempt===0?'Connecting to Gemini 3.8 Flash…':'Gemini is busy — retrying…'):(attempt===0?'Switching to backup Gemini 3.5 Flash-Lite…':'Backup model is busy — retrying…'));
+    const endpoint='https://generativelanguage.googleapis.com/v1beta/models/'+model.id+':generateContent';
+    const r=await fetch(endpoint,{
+     method:'POST',
+     headers:{'Content-Type':'application/json','x-goog-api-key':key},
+     body:JSON.stringify({
+      systemInstruction:{parts:[{text:'You are JARVIS, a helpful personal assistant. Be clear, practical and honest. Never claim to have sent messages, accessed accounts, made calls, or created files/videos unless actually done. Explain when Android permissions or external apps are required. Always provide a concise text answer.'}]},
+      contents,
+      generationConfig:{maxOutputTokens}
+     }),
+     signal:controller.signal
+    });
+    let data={};
+    try{data=await r.json()}catch(_){if(!r.ok)throw apiError({},r.status);const parseError=new Error('Google returned a response that was not valid JSON.');parseError.retryable=true;throw parseError;}
+    if(!r.ok)throw apiError(data,r.status);
+    const candidate=data?.candidates?.[0];
+    const parts=Array.isArray(candidate?.content?.parts)?candidate.content.parts:[];
+    const out=parts.filter(p=>typeof p?.text==='string'&&!p.thought).map(p=>p.text).join('').trim()
+     ||parts.filter(p=>typeof p?.text==='string').map(p=>p.text).join('').trim();
+    if(out){$('modelLabel').textContent=model.label+(modelIndex?' (backup active)':'');return out;}
+    const block=data?.promptFeedback?.blockReason;
+    const finish=candidate?.finishReason;
+    if(block)throw new Error('Google safety filters blocked this prompt ('+block+'). Try rephrasing your message.');
+    if(finish==='SAFETY')throw new Error('Google safety filters did not allow a reply. Please rephrase your message.');
+    if(finish==='RECITATION')throw new Error('Google could not provide this reply because of a source/copyright restriction. Try asking in different words.');
+    if(finish==='MAX_TOKENS')throw new Error('Gemini stopped before producing readable text. Please ask a shorter question.');
+    const emptyError=new Error('Google accepted the request but returned no readable text.');emptyError.retryable=true;throw emptyError;
+   }catch(e){
+    lastError=e;
+    const modelUnavailable=e.status===404&&modelIndex===0;
+    const transient=!!e.retryable||e.status===429||[500,502,503,504].includes(e.status)||e.name==='AbortError'||e instanceof TypeError;
+    if(!transient&&!modelUnavailable)throw new Error(friendlyApiError(e));
+    if(modelUnavailable){onProgress('Primary model is unavailable. Trying the backup model…');break;}
+    if(attempt<attempts-1){onProgress('Gemini is temporarily busy. Retrying shortly…');await sleep(1100*(attempt+1));continue;}
+    if(modelIndex===0){onProgress('Primary model is unavailable. Trying the backup model…');break;}
+    throw new Error(friendlyApiError(e));
+   }finally{clearTimeout(timer);}
+  }
+ }
+ throw new Error(friendlyApiError(lastError||new Error('Gemini did not respond.')));
+}
+async function askAI(text){
+ const prior=history.slice(-12);
+ while(prior.length && prior[0].role==='assistant')prior.shift();
+ const contents=prior.map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:String(m.text||'')}]}));
+ if(!contents.length)contents.push({role:'user',parts:[{text}]});
+ if(contents[contents.length-1].role!=='user' || contents[contents.length-1].parts[0].text!==text)contents.push({role:'user',parts:[{text}]});
+ try{return await requestGemini(contents,900,progress=>setStatus(progress,'warning'))}
+ catch(e){return 'Connection problem: '+e.message}
+}
+async function send(text,onFinish=()=>{}){
+ text=(text||'').trim();if(!text||busy){onFinish();return;}
+ $('chatInput').value='';push('user',text);setBusy(true);setStatus('JARVIS is thinking…');
+ let requestFinished=false,speechFinished=false;
+ const resume=()=>{if(requestFinished&&speechFinished)onFinish();};
+ try{
+  const answer=await askAI(text);push('assistant',answer);
+  speak(answer,()=>{speechFinished=true;resume();});
+  setStatus(answer.startsWith('Connection problem:')?'Reply failed — see the error above.':'Ready',answer.startsWith('Connection problem:')?'bad':'good');
+ }catch(e){
+  const msg='Connection problem: '+(e?.message||'Unexpected error.');push('assistant',msg);setStatus('Reply failed — see the error above.','bad');speechFinished=true;
+ }finally{setBusy(false);requestFinished=true;resume();}
+}
+$('sendBtn').addEventListener('click',()=>send($('chatInput').value));
+$('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send($('chatInput').value)}});
+$('saveKey').onclick=()=>{const k=$('apiKey').value.trim();if(!k){setStatus('Paste your API key first.','bad');return}sessionStorage.setItem(KEY,k);$('apiKey').value='';setStatus('Key saved for this tab session.','good')};
+$('testKey').onclick=async()=>{const entered=$('apiKey').value.trim();if(entered)sessionStorage.setItem(KEY,entered);if(!getKey()){setStatus('Paste your Gemini API key first.','bad');return}const btn=$('testKey');btn.disabled=true;setStatus('Testing Gemini connection…');try{const reply=await requestGemini([{role:'user',parts:[{text:'Reply with exactly: JARVIS connection successful.'}]}],30,progress=>setStatus(progress,'warning'));setStatus('Connection successful — '+$('modelLabel').textContent+' is responding.','good');push('assistant',reply)}catch(e){setStatus('Connection failed: '+e.message,'bad')}finally{btn.disabled=false}};
+$('clearChat').onclick=()=>{if(confirm('Clear the visible conversation?')){history=[];save();render();setStatus('Conversation cleared.')}};
+$('forgetMemory').onclick=()=>{if(confirm('Permanently clear JARVIS saved conversation memory on this browser?')){history=[];localStorage.removeItem(STORE);render();setStatus('Saved memory cleared.')}};
+$('speakToggle').onclick=()=>{voiceOn=!voiceOn;$('speakToggle').textContent=voiceOn?'🔊 Voice: ON':'🔇 Voice: OFF';if(!voiceOn&&'speechSynthesis'in window)speechSynthesis.cancel()};
+$('voiceChoice').addEventListener('change',()=>{localStorage.setItem(VOICE_PREF,$('voiceChoice').value);if('speechSynthesis'in window)speechSynthesis.cancel();setStatus('Speaking voice updated.','good');});
+if('speechSynthesis'in window){refreshVoices();window.speechSynthesis.onvoiceschanged=refreshVoices;setTimeout(refreshVoices,700);setTimeout(refreshVoices,1800);}else{$('voiceChoice').disabled=true;$('voiceHelp').textContent='Speech output is not supported in this browser.';}
+$('callBtn').onclick=()=>{const n=prompt('Enter the phone number to call (include country code):');if(n&&/^[+0-9*#(). -]{3,25}$/.test(n))location.href='tel:'+n.replace(/[^\d+*#]/g,'');else if(n)alert('Please enter a valid phone number.')};
+$('smsBtn').onclick=()=>{const n=prompt('Enter the phone number for the SMS:');if(!n)return;const body=prompt('Write your message:')||'';location.href='sms:'+n.replace(/[^\d+]/g,'')+'?body='+encodeURIComponent(body)};
+$('waBtn').onclick=()=>{const n=prompt('Enter WhatsApp number with country code, without + (example: 263771234567):');if(n){const clean=n.replace(/\D/g,'');if(clean.length>=8)window.open('https://wa.me/'+clean,'_blank','noopener');else alert('Enter a valid international number.')}};
+$('contactsBtn').onclick=async()=>{try{if(!navigator.contacts?.select){alert('Contact Picker is not supported in this Chrome version. Use your Contacts app to copy a number.');return}const c=await navigator.contacts.select(['name','tel'],{multiple:false});if(c.length){const n=c[0].tel?.[0]||'';alert((c[0].name?.[0]||'Contact')+'\\n'+n);}}catch(e){alert('Contact selection was cancelled or not permitted.')}};
+async function testMicrophone(){
+ if(!navigator.mediaDevices?.getUserMedia){setStatus('Microphone test unavailable: open JARVIS from a secure HTTPS page in Chrome.','bad');return false;}
+ try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});stream.getTracks().forEach(t=>t.stop());setStatus('Microphone permission works. Tap Start listening and speak.','good');return true;}
+ catch(e){const map={NotAllowedError:'Microphone permission is blocked. Allow it in Chrome site settings.',NotFoundError:'No microphone was found on this device.',NotReadableError:'The microphone is busy in another app. Close other apps using it.',SecurityError:'Microphone requires HTTPS or a trusted local context.'};setStatus(map[e.name]||('Microphone test failed: '+e.name+'. Check Android app and Chrome permissions.'),'bad');return false;}
+}
+$('micTestBtn').onclick=testMicrophone;
+function stopWakeWord(message='Wake-word listening stopped.'){
+ wakeEnabled=false;wakeHandling=false;listening=false;
+ if(wakeRestartTimer){clearTimeout(wakeRestartTimer);wakeRestartTimer=null;}
+ const old=recognition;recognition=null;
+ if(old){try{old.onend=null;old.stop();}catch(_){}}
+ $('voiceBtn').textContent='🎙️ Enable “Jarvis, wake up”';
+ setStatus(message,'');
+}
+function armWakeListener(){
+ if(!wakeEnabled||busy||wakeHandling||document.visibilityState!=='visible')return;
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){stopWakeWord('Speech recognition is unavailable in this Chrome session.');return;}
+ if(recognition)return;
+ const rec=new SR();recognition=rec;
+ rec.lang=(navigator.language&&/^en/i.test(navigator.language))?navigator.language:'en-US';
+ rec.interimResults=false;rec.maxAlternatives=3;rec.continuous=false;
+ rec.onstart=()=>{listening=true;wakeFailures=0;$('voiceBtn').textContent='⏹ Stop wake-word listening';setStatus(wakeMode==='wake'?'Listening for “Jarvis, wake up”…':'JARVIS is awake. Speak your command…','good');};
+ rec.onerror=e=>{
+  const map={'not-allowed':'Microphone permission was denied. Allow microphone access in Chrome site settings.','service-not-allowed':'Chrome speech recognition service is unavailable.','audio-capture':'Android cannot access the microphone. Close other apps using it.','network':'Speech recognition needs an internet connection.','no-speech':'No speech detected. Still listening for the wake phrase.','aborted':'Listening session ended.'};
+  if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture')stopWakeWord(map[e.error]);
+  else {if(e.error==='network')wakeFailures++;setStatus(map[e.error]||('Speech recognition: '+e.error),e.error==='network'?'bad':'');if(wakeFailures>=5)stopWakeWord('Speech recognition repeatedly failed. Check internet and try enabling wake word again.');}
+ };
+ rec.onresult=e=>{
+  let heard='';
+  for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal){heard=e.results[i][0]?.transcript||'';break;}}
+  heard=heard.trim();if(!heard)return;
+  if(wakeMode==='wake'){
+   const match=heard.match(/\bjarvis\b[\s,]*(?:please\s+)?wake\s+up\b|\bwake\s+up\b[\s,]*jarvis\b/i);
+   if(!match)return;
+   wakeHandling=true;try{rec.stop();}catch(_){}
+   const command=heard.replace(match[0],'').replace(/^[\s,.:;-]+/,'').trim();
+   if(command){wakeMode='wake';send(command,()=>{wakeHandling=false;armWakeListener();});}
+   else {setStatus('JARVIS activated. Waiting for your command…','good');speak("I'm awake. How can I help?",()=>{wakeMode='command';wakeHandling=false;armWakeListener();});}
+  }else{
+   wakeHandling=true;try{rec.stop();}catch(_){};
+   wakeMode='wake';setStatus('Command received: '+heard,'good');
+   send(heard,()=>{wakeHandling=false;armWakeListener();});
+  }
+ };
+ rec.onend=()=>{
+  if(recognition===rec)recognition=null;
+  listening=false;
+  if(wakeEnabled&&!wakeHandling&&!busy&&document.visibilityState==='visible'){
+   if(wakeRestartTimer)clearTimeout(wakeRestartTimer);
+   wakeRestartTimer=setTimeout(()=>{wakeRestartTimer=null;armWakeListener();},650);
+  }else if(!wakeEnabled){$('voiceBtn').textContent='🎙️ Enable “Jarvis, wake up”';}
+ };
+ try{rec.start();}catch(e){recognition=null;setStatus('Could not start wake-word listening: '+e.message,'bad');}
+}
+$('voiceBtn').onclick=async()=>{
+ if(wakeEnabled){stopWakeWord();return;}
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!window.isSecureContext || (location.protocol!=='https:' && location.hostname!=='localhost' && location.hostname!=='127.0.0.1')){setStatus('Wake-word listening needs an HTTPS website. A downloaded file opened directly in Chrome is not enough; host this HTML on a secure HTTPS site first.','bad');return;}
+ if(!SR){setStatus('Speech recognition is not available. Update Chrome or use the text box.','bad');return;}
+ if(!await testMicrophone())return;
+ wakeEnabled=true;wakeMode='wake';wakeFailures=0;
+ $('voiceBtn').textContent='⏳ Starting wake-word listener…';
+ armWakeListener();
+};
+document.addEventListener('visibilitychange',()=>{
+ if(!wakeEnabled)return;
+ if(document.visibilityState!=='visible'){
+  if(recognition){const old=recognition;recognition=null;try{old.onend=null;old.stop();}catch(_){}}
+  listening=false;setStatus('Wake-word listening paused while Chrome is not visible.','warning');
+ }else{armWakeListener();}
+});
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(history,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='jarvis-memory.json';a.click();URL.revokeObjectURL(a.href)};
+$('makePrompt').onclick=()=>{const idea=$('videoIdea').value.trim();if(!idea){alert('Describe your video first.');return}$('videoPrompt').value='Create a polished, engaging video based on this brief: '+idea+'.\\n\\nStyle: cinematic, professional lighting, smooth camera movement, clear visual storytelling, high-quality composition.\\nFormat: 16:9 landscape unless a vertical social video is needed.\\nInclude: an attention-grabbing opening, a clear middle sequence, and a memorable ending. Use readable on-screen text only where appropriate. Avoid distorted faces, misspelled text, logos that were not supplied, and abrupt scene changes. Keep the visuals consistent throughout.'};
+$('copyPrompt').onclick=async()=>{try{await navigator.clipboard.writeText($('videoPrompt').value);setStatus('Video prompt copied.','good')}catch{ $('videoPrompt').select();document.execCommand('copy');setStatus('Video prompt copied.')}};
+$('memoryLimit').onchange=save;
+load();
+if(getKey())setStatus('Gemini key available for this tab session.','good');
+if(!window.isSecureContext)setStatus('Microphone and wake-word features require a secure HTTPS page.','warning');
+if(!(window.SpeechRecognition||window.webkitSpeechRecognition))setStatus('Typing and AI chat are available. This Chrome session does not expose speech recognition.','warning');
+})();
+</script>
+</body></html>
